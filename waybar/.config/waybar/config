@@ -13,8 +13,8 @@
     "tray",
     "bluetooth",
     "network",
-    "pulseaudio",
     "cpu",
+    "pulseaudio",
     "memory",
     "temperature",
     "custom/gpu-temp",
@@ -124,7 +124,7 @@
     "on-click": "rfkill unblock bluetooth; kitty --class bluetui -e bluetui"
   },
   "pulseaudio": {
-    "format": "{icon}",
+    "format": "{icon} {volume}%",
     "on-click": "pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "tooltip-format": "Playing at {volume}%",
