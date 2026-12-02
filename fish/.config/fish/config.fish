@@ -1,4 +1,4 @@
-fish_config theme choose "Rosé Pine"
+fish_config theme choose "Gruvbox Material"
 
 if status is-interactive
     # Commands to run in interactive sessions can go here
@@ -32,3 +32,60 @@ fish_add_path $GOPROXY/bin
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
+
+# uv
+fish_add_path "/home/guilherme/.local/bin"
+
+# pyenv (desativado: migrado para conda)
+# Set PYENV_ROOT and add it to your PATH
+# set -gx PYENV_ROOT $HOME/.pyenv
+# fish_add_path $PYENV_ROOT/bin
+
+# Initialize pyenv
+# status is-interactive; and pyenv init - fish | source
+
+
+# SOMENTE se você tiver o plugin pyenv-virtualenv instalado:
+alias pps "pipenv shell"
+alias ppr "pipenv run"
+
+# julia    
+set -gx PATH $PATH /home/guilherme/.juliaup/bin
+
+# kimi-code
+fish_add_path -g "/home/guilherme/.kimi-code/bin"
+
+
+
+set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.cabal/bin /home/guilherme/.ghcup/bin $PATH # ghcup-env
+
+# BEGIN opam configuration
+# This is useful if you're using opam as it adds:
+#   - the correct directories to the PATH
+#   - auto-completion for the opam binary
+# This section can be safely removed at any time if needed.
+test -r '/home/guilherme/.opam/opam-init/init.fish' && source '/home/guilherme/.opam/opam-init/init.fish' > /dev/null 2> /dev/null; or true
+# END opam configuration
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+if test -f /home/guilherme/miniforge3/bin/conda
+    eval /home/guilherme/miniforge3/bin/conda "shell.fish" "hook" $argv | source
+else
+    if test -f "/home/guilherme/miniforge3/etc/fish/conf.d/conda.fish"
+        . "/home/guilherme/miniforge3/etc/fish/conf.d/conda.fish"
+    else
+        set -x PATH "/home/guilherme/miniforge3/bin" $PATH
+    end
+end
+# <<< conda initialize <<<
+
+
+# ativa automaticamente o env conda da pasta (environment.yml) ao entrar nela
+function __conda_auto_env --on-variable PWD
+    status is-interactive; or return
+    test -f environment.yml; or return
+    set -l name (string replace -r '^name:\s*' '' (grep -m1 '^name:' environment.yml))
+    test -n "$name"; or return
+    test "$CONDA_DEFAULT_ENV" = "$name"; or conda activate $name
+end
