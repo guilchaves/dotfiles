@@ -34,6 +34,7 @@ prefix = "ctrl+s"
 
 # Prefix-mode actions
 reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"  # default is prefix+r, taken by reload_config
 toggle_sidebar = "prefix+p"
 
 # Agent switching (direct chords, no prefix; vim-style J/K)
