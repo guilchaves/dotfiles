@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Build recoloured copies of installed themes that don't come in Dragon colours.
+# Runs on every switch, but only builds what's missing: to rebuild, delete
+# ~/.themes/Kanagawa-Dragon or ~/.local/share/icons/Kanagawa-Dragon.
+set -euo pipefail
+
+# Waybar's taskbar icons: Gruvbox Plus draws its 16px app icons in a single cream
+# colour, so swap that for the colour of the bar's text.
+build_icons() {
+    local src=/usr/share/icons/Gruvbox-Plus-Dark/apps/16
+    local dest=$HOME/.local/share/icons/Kanagawa-Dragon tmp
+    [[ -d $dest || ! -d $src ]] && return
+    mkdir -p "$HOME/.local/share/icons"
+    tmp=$(mktemp -d "$HOME/.local/share/icons/.kanagawa-dragon.XXXXXX")
+    mkdir "$tmp/apps"
+    cp -r --preserve=links "$src" "$tmp/apps/16"
+    find "$tmp/apps/16" -type f -name '*.svg' -exec sed -i 's/#ebdbb2/#c5c9c5/gI' {} +
+    cat >"$tmp/index.theme" <<'EOF'
+[Icon Theme]
+Name=Kanagawa Dragon
+Comment=Gruvbox Plus app icons in Kanagawa Dragon colours, for Waybar
+Inherits=Gruvbox-Plus-Dark,hicolor
+Directories=apps/16
+
+[apps/16]
+Context=Applications
+Size=16
+Type=Fixed
+EOF
+    chmod 755 "$tmp"
+    mv "$tmp" "$dest"
+}
+build_icons
+
+# GTK: kanagawa-gtk-theme only ships the Wave palette.
+src=/usr/share/themes/Kanagawa-Dark
+dest=$HOME/.themes/Kanagawa-Dragon
+[[ -d $dest ]] && exit
+if [[ ! -d $src ]]; then
+    echo "theme: install kanagawa-gtk-theme-git to theme GTK apps" >&2
+    exit
+fi
+
+# Wave colour -> Dragon colour
+colours=(
+    f2ecbc c5c9c5  bab599 a6a69c  # text
+    1f1f28 181616  2a2a37 282727  363646 393836  4e4e5c 625e5a  54546d 625e5a
+    181820 12120f  18181f 12120f  1a1a22 12120f  2c2b31 282727
+    # Accent: darker than Dragon's usual blue, as light text sits on top of it
+    7e9cd8 658594  4d699b 4d6773  a5bae4 8ba4b0  92abde 7c98a5  3f5780 405660  657ba9 587480
+    c84053 c4746e  a53040 a0554f  b93548 a0554f  # red
+    de9800 c4b28a  ffa066 b6927b  6f894e 8a9a7b  75a6b7 8ea4a2  624c83 8992a7
+)
+
+# Each colour appears both as hex and as "r, g, b" inside rgba().
+rgb() { printf '%d, %d, %d' "0x${1:0:2}" "0x${1:2:2}" "0x${1:4:2}"; }
+script=
+for ((i = 0; i < ${#colours[@]}; i += 2)); do
+    from=${colours[i]} to=${colours[i + 1]}
+    script+="s/#$from\b/#$to/gI;s/\($(rgb "$from"),/($(rgb "$to"),/g;"
+done
+
+# Build aside and move into place, so a failure can't leave half a theme.
+mkdir -p "$HOME/.themes"
+tmp=$(mktemp -d "$HOME/.themes/.kanagawa-dragon.XXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+cp -rL "$src"/{gtk-3.0,gtk-4.0,index.theme} "$tmp"
+find "$tmp" \( -name '*.css' -o -name '*.svg' \) -exec sed -i -E "$script" {} +
+sed -i 's/Kanagawa-Dark/Kanagawa-Dragon/' "$tmp/index.theme"
+chmod 755 "$tmp"
+mv "$tmp" "$dest"

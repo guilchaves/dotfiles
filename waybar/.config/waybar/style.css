@@ -1,10 +1,6 @@
 /* Based on omarchy's default Waybar style (basecamp/omarchy v3.8.4).
-   Omarchy imports these from its theme; here they're Gruvbox Material Dark Hard,
-   matching kitty and Neovim. */
-@define-color foreground #d4be98;
-@define-color background #1d2021;
-@define-color red #ea6962;
-@define-color yellow #d8a657;
+   Colours come from the active theme; switch with `theme <name>`. */
+@import "../themes/current/colors.css";
 
 * {
   background-color: transparent;

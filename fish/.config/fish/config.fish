@@ -1,4 +1,27 @@
-fish_config theme choose "Gruvbox Material"
+# Syntax and prompt colours of the active theme; switch with `theme <name>`
+source ~/.config/themes/current/fish.fish
+
+# Follow theme switches in shells that are already open. Tide bakes some colours
+# into functions at startup and reads others fresh on every prompt, so without
+# this the prompt would mix both themes.
+if status is-interactive
+    set -g __theme_loaded (path resolve ~/.config/themes/current)
+
+    function __theme_follow --on-event fish_prompt
+        set -l current (path resolve ~/.config/themes/current)
+        test "$current" = "$__theme_loaded"; and return
+        set -g __theme_loaded $current
+
+        source ~/.config/themes/current/fish.fish
+        # What `tide reload` is meant to do, but it can't find this file on fish 4
+        source $__fish_config_dir/functions/fish_prompt.fish
+        # Render now, as Tide would otherwise show its last prompt, in the old
+        # colours, until its background job finishes
+        _tide_status=0 _tide_pipestatus=0 set -U _tide_prompt_$fish_pid (_tide_2_line_prompt)
+        # Tide sets this when the variable above changes, to skip its next render
+        set -e _tide_repaint
+    end
+end
 
 if status is-interactive
     # Commands to run in interactive sessions can go here

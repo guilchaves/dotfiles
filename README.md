@@ -22,6 +22,7 @@ Personal dotfiles for Linux development environment with Neovim, Fish, Tmux, Kit
 |---------|----------|
 | `nvim` | Neovim config (lazy.nvim, LSP servers, per-language ftplugins) |
 | `fish` | Fish config, Fisher plugins (tide, fzf, nvm, z) |
+| `themes` | System-wide colour schemes and the `theme` command that switches them |
 | `kitty` | Kitty config and themes |
 | `tmux` | `.tmux.conf` (prefix `Ctrl+s`) |
 | `hyprland`, `hypridle`, `hyprlock`, `hyprpaper`, `hyprmocha` | Hyprland compositor, idle, lock screen, wallpaper and Catppuccin Mocha colors |
@@ -38,7 +39,7 @@ Personal dotfiles for Linux development environment with Neovim, Fish, Tmux, Kit
 ```bash
 git clone https://github.com/guilchaves/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
-stow nvim fish kitty tmux hyprland hypridle hyprlock hyprpaper hyprmocha waybar wofi opencode copilot herdr
+stow themes nvim fish kitty tmux hyprland hypridle hyprlock hyprpaper hyprmocha waybar wofi opencode copilot herdr
 ln -sf ~/.dotfiles/.gitconfig ~/
 ```
 
@@ -48,6 +49,8 @@ Copy files to their respective directories:
 
 | Source | Destination |
 |--------|-------------|
+| `themes/.config/themes/` | `~/.config/themes` |
+| `themes/.local/bin/theme` | `~/.local/bin/theme` |
 | `nvim/.config/nvim/` | `~/.config/nvim/` |
 | `fish/.config/fish/` | `~/.config/fish/` |
 | `kitty/.config/kitty/` | `~/.config/kitty/` |
@@ -66,9 +69,11 @@ Copy files to their respective directories:
 
 ```bash
 # Create directories
-mkdir -p ~/.config/{nvim,fish,kitty,hypr,waybar,wofi,opencode,herdr} ~/.github
+mkdir -p ~/.config/{nvim,fish,kitty,hypr,waybar,wofi,opencode,herdr} ~/.github ~/.local/bin
 
 # Symlink configs
+ln -sfn ~/.dotfiles/themes/.config/themes ~/.config/themes
+ln -sf ~/.dotfiles/themes/.local/bin/theme ~/.local/bin/
 ln -sf ~/.dotfiles/nvim/.config/nvim/* ~/.config/nvim/
 ln -sf ~/.dotfiles/fish/.config/fish/* ~/.config/fish/
 ln -sf ~/.dotfiles/kitty/.config/kitty/* ~/.config/kitty/
@@ -85,6 +90,16 @@ ln -sf ~/.dotfiles/herdr/.config/herdr/config.toml ~/.config/herdr/
 ln -sf ~/.dotfiles/copilot/.github/* ~/.github/
 ln -sf ~/.dotfiles/.gitconfig ~/
 ```
+
+## Colour Schemes
+
+```bash
+theme            # list themes, marking the active one
+theme kanagawa   # switch everything to Kanagawa Dragon
+theme gruvbox    # switch everything back
+```
+
+This covers Kitty, herdr, Neovim, Fish, Tmux, Hyprland, hyprlock, Waybar, wofi, OpenCode, GTK and the Claude Code statusline (if `~/.claude/statusline.sh` sources `current/statusline.sh`). Each theme is a directory in `themes/.config/themes/`, and `current` is a symlink to the active one. To add a theme, copy a directory and change its colours; Neovim also needs the plugin in `lua/plugins/colorscheme.lua`, and Fish a file in `fish/.config/fish/themes/`.
 
 ## Post-Install
 

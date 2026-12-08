@@ -17,6 +17,9 @@ local fileManager = "nautilus"
 local menu        = "wofi --show drun"
 local mainMod     = "SUPER" -- "Windows" key as main modifier
 
+-- Colours of the active theme; switch with `theme <name>`
+local theme = dofile(os.getenv("HOME") .. "/.config/themes/current/hyprland.lua")
+
 
 ----------------------------------------------------------------------------------------
 -- MONITORS -- https://wiki.hypr.land/Configuring/Core/Monitors/
@@ -42,7 +45,7 @@ hl.workspace_rule({ workspace = "10", monitor = "DP-1" })
 -- MY PROGRAMS / STARTUP EXECS
 ----------------------------------------------------------------------------------------
 -- GTK/GTK4 theme (was `exec` -> runs on every config load, same as before)
-hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "catppuccin-mocha-pink-standard+default"')
+hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "' .. theme.gtk_theme .. '"')
 hl.exec_cmd('gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"')
 
 
@@ -85,9 +88,8 @@ hl.config({
         layout = "dwindle",
 
         col = {
-            active_border   = { colors = { "rgba(ca9ee6dd)", "rgba(8839efaa)" }, angle = 45 },
-            inactive_border = "rgba(595959ff)",
-            -- inactive_border = "rgba(595959aa)",
+            active_border   = theme.active_border,
+            inactive_border = theme.inactive_border,
         },
     },
 
@@ -102,7 +104,7 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = "rgba(1a1a1aee)",
+            color        = theme.shadow,
         },
 
         blur = {

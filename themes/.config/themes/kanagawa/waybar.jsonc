@@ -1,0 +1,17 @@
+// Colours that Waybar takes from its config, not from CSS.
+{
+  // Built by this theme's setup script
+  "wlr/taskbar": {
+    "icon-theme": "Kanagawa-Dragon"
+  },
+  "clock": {
+    "calendar": {
+      "format": {
+        "months": "<span color='#c4b28a'><b>{}</b></span>",
+        "days": "<span color='#c5c9c5'><b>{}</b></span>",
+        "weekdays": "<span color='#b6927b'><b>{}</b></span>",
+        "today": "<span color='#c4746e'><b><u>{}</u></b></span>"
+      }
+    }
+  }
+}

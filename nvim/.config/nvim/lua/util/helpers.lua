@@ -1,8 +1,18 @@
 local M = {}
 
-function M.apply_colors(color)
-	color = color or "gruvbox-material"
-	vim.cmd.colorscheme(color)
+-- Used when the shared themes package isn't linked on this machine.
+local fallback = {
+	colorscheme = "gruvbox-material",
+	line_nr = { fg = "#e9b143", bg = "#32302f", bold = true },
+	line_nr_other = { fg = "#5a524c", bold = false },
+}
+
+-- The active system theme; switch with `theme <name>` in a shell.
+local ok, theme = pcall(dofile, vim.fn.expand("~/.config/themes/current/nvim.lua"))
+M.theme = ok and theme or fallback
+
+function M.apply_colors()
+	vim.cmd.colorscheme(M.theme.colorscheme)
 	vim.opt.signcolumn = "no"
 	vim.cmd([[
 		highlight CursorLineNr ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
@@ -12,11 +22,9 @@ function M.apply_colors(color)
 end
 
 function M.color_lines()
-	local config = vim.fn["gruvbox_material#get_configuration"]()
-	local palette = vim.fn["gruvbox_material#get_palette"](config.background, config.foreground, config.colors_override)
-	vim.api.nvim_set_hl(0, "LineNrAbove", { fg = palette.bg5[1], bold = false })
-	vim.api.nvim_set_hl(0, "LineNr", { fg = palette.yellow[1], bg = palette.bg2[1], bold = true })
-	vim.api.nvim_set_hl(0, "LineNrBelow", { fg = palette.bg5[1], bold = false })
+	vim.api.nvim_set_hl(0, "LineNrAbove", M.theme.line_nr_other)
+	vim.api.nvim_set_hl(0, "LineNr", M.theme.line_nr)
+	vim.api.nvim_set_hl(0, "LineNrBelow", M.theme.line_nr_other)
 end
 
 return M

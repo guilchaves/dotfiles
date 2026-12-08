@@ -2,6 +2,8 @@
 // Omarchy-only modules (update, weather, voxtype, recording/idle/silencing indicators)
 // are dropped, and omarchy-* commands are swapped for local tools.
 {
+  // Calendar and taskbar icon colours of the active theme; switch with `theme <name>`
+  "include": ["~/.config/themes/current/waybar.jsonc"],
   "reload_style_on_change": true,
   "layer": "top",
   "position": "top",
@@ -73,13 +75,8 @@
     "format-alt": "{:L%d %B W%V %Y}",
     "tooltip-format": "<tt><big>{calendar}</big></tt>",
     "calendar": {
-      "mode": "month",
-      "format": {
-        "months": "<span color='#d8a657'><b>{}</b></span>",
-        "days": "<span color='#d4be98'><b>{}</b></span>",
-        "weekdays": "<span color='#e78a4e'><b>{}</b></span>",
-        "today": "<span color='#ea6962'><b><u>{}</u></b></span>"
-      }
+      "mode": "month"
+      // Colours come from the theme file included at the top
     }
   },
   "network": {

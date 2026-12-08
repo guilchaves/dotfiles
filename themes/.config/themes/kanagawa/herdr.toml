@@ -1,0 +1,23 @@
+[theme]
+name = "kanagawa"
+
+# The built-in theme is Kanagawa Wave; these make it Dragon.
+[theme.custom]
+accent = "#8ba4b0"
+panel_bg = "#181616"
+active_row_bg = "#282727"
+selection_bg = "#2d4f67"
+surface0 = "#282727"
+surface1 = "#393836"
+surface_dim = "#1d1c19"
+overlay0 = "#737c73"
+overlay1 = "#a6a69c"
+text = "#c5c9c5"
+subtext0 = "#c8c093"
+mauve = "#8992a7"
+green = "#8a9a7b"
+yellow = "#c4b28a"
+red = "#c4746e"
+blue = "#8ba4b0"
+teal = "#8ea4a2"
+peach = "#b6927b"

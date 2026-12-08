@@ -1,15 +1,6 @@
-/* Gruvbox Material (dark, hard) */
-@define-color background #1d2021;
-@define-color background-alt #282828;
-@define-color foreground #d4be98;
-@define-color grey #928374;
-@define-color red #ea6962;
-@define-color orange #e78a4e;
-@define-color yellow #d8a657;
-@define-color green #a9b665;
-@define-color aqua #89b482;
-@define-color blue #7daea3;
-@define-color purple #d3869b;
+/* Colours come from the active theme; switch with `theme <name>`.
+   The path is absolute because wofi resolves relative ones against its cwd. */
+@import url("file:///home/guilherme/.config/themes/current/colors.css");
 
 * {
   font-family: "CaskaydiaCove Nerd Font", monospace;

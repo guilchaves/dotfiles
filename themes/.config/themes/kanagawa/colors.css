@@ -1,0 +1,12 @@
+/* Kanagawa Dragon, shared by waybar and wofi */
+@define-color background #181616;
+@define-color background-alt #282727;
+@define-color foreground #c5c9c5;
+@define-color grey #737c73;
+@define-color red #c4746e;
+@define-color orange #b6927b;
+@define-color yellow #c4b28a;
+@define-color green #8a9a7b;
+@define-color aqua #8ea4a2;
+@define-color blue #8ba4b0;
+@define-color purple #8992a7;

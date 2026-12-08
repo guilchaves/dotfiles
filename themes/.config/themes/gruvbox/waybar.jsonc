@@ -1,0 +1,13 @@
+// Calendar tooltip colours. Waybar sets these in its config, not in CSS.
+{
+  "clock": {
+    "calendar": {
+      "format": {
+        "months": "<span color='#d8a657'><b>{}</b></span>",
+        "days": "<span color='#d4be98'><b>{}</b></span>",
+        "weekdays": "<span color='#e78a4e'><b>{}</b></span>",
+        "today": "<span color='#ea6962'><b><u>{}</u></b></span>"
+      }
+    }
+  }
+}
